@@ -49,3 +49,104 @@ Then fill in the details as per MS documentation.
 `URI: https://graph.microsoft.com/beta/planner/rosters`
 `Headers: "Content-Type": "application/json" `
 `Body: { "@odata.type": "#microsoft.graph.plannerRoster" }`
+
+6.  From the Body response, grab the ID using parse json as "RosterID".
+
+Json sample
+
+{
+    "type": "object",
+    "properties": {
+        "@@odata.context": {
+            "type": "string"
+        },
+        "@@odata.etag": {
+            "type": "string"
+        },
+        "id": {
+            "type": "string"
+        }
+    }
+}
+
+![image](https://github.com/prattay56/PowerAutomate/assets/74849664/90ee7784-486c-40fd-a899-975456f46613)
+
+7. Add user to the Roster. 
+
+Method: POST
+URI: https://graph.microsoft.com/beta/planner/rosters/@{body('RosterID')?['id']}/members
+Body:
+{
+    "@odata.type": "#microsoft.graph.plannerRosterMember",
+    "userId": "@{variables('OwnerEmail')}"
+}
+
+![image](https://github.com/prattay56/PowerAutomate/assets/74849664/6e822fcd-6ce4-4375-8bf8-7c35fab126ea)
+
+
+8. 
+Method: POST
+URI: https://graph.microsoft.com/beta/planner/plans
+Body:
+{
+    "container": {
+        "url": "https://graph.microsoft.com/beta/planner/rosters/@{body('RosterID')?['id']}"
+    },
+    "title": "@{variables('PlannerName')}"
+}
+
+
+![image](https://github.com/prattay56/PowerAutomate/assets/74849664/20cdb3c2-0e1d-4a8a-bb43-5f52ea842c46)
+
+
+9. Grab the Planner ID using Parse JSON action as "PlannerID"
+schema:
+{
+    "type": "object",
+    "properties": {
+        "@@odata.context": {
+            "type": "string"
+        },
+        "@@odata.etag": {
+            "type": "string"
+        },
+        "id": {
+            "type": "string"
+        }
+    }
+}
+
+
+10. Create a compose action with below code. Make sure to chnage the domain name as per your tenant. (https://tasks.office.com/YOURDOMAIN.onmicrosoft.com)
+
+
+`https://tasks.office.com/YOURDOMAIN.onmicrosoft.com/en-US/Home/Planner/#/plantaskboard?groupId=@{body('RosterID')?['id']}&planId=@{body('PlannerID')?['id']}`
+
+![image](https://github.com/prattay56/PowerAutomate/assets/74849664/b1ece19d-855d-4a8e-b352-29022e5b3371)
+
+11. Add Response to powerapps.
+
+![image](https://github.com/prattay56/PowerAutomate/assets/74849664/b7d62eab-198e-457d-af65-0299b9f142d4)
+
+12. Finally add the Send Email v2
+html of the email body
+
+`<!DOCTYPE html>`
+`<html>`
+`<head>`
+    `<meta charset="UTF-8">`
+    `<title>Email Body</title>`
+`</head>`
+`<body>`
+    `<p>Hello <a href="mailto: @{variables('OwnerEmail')}"> @{variables('OwnerEmail')} </a>,</p>`
+    `<p>Here are the details of the new private planner:</p>`
+    `<ul>`
+        `<li>Name: @{variables('PlannerName')}</li>`
+        `<li>Url: <a href="@{outputs('PlannerURL')}">@{variables('PlannerName')}</a></li>`
+    `</ul>`
+`</body>`
+`</html>`
+
+
+![image](https://github.com/prattay56/PowerAutomate/assets/74849664/5399ef1d-0610-4446-83a5-af9ebb68de77)
+
