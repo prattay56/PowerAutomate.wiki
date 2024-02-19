@@ -15,4 +15,13 @@ Here is the complete render of the app.
 1. Use a **combo box** for people picker.
 
 For combo box  **Items** control use the below code,
-`Filter(Office365Users.SearchUserV2({searchTerm:Trim(Self.SearchText),isSearchTermRequired: false }).value,AccountEnabled= true &&Not("#EXT" in UserPrincipalName))`
+
+_Filter(_
+    _Office365Users.SearchUserV2(_
+        _{_
+            _searchTerm: Trim(Self.SearchText),_
+            _isSearchTermRequired: false_
+        _}_
+    _).value,_
+    _AccountEnabled = true && Not("#EXT" in UserPrincipalName)_
+_)_
