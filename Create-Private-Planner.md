@@ -22,3 +22,18 @@ For combo box  **Items** control use the below code,
 
 `Set (varStatus, planroster.Run(TextInput1.Text,M365User.Selected.UserPrincipalName).status );`
 `Notify( varStatus , NotificationType.Success, 0);Reset(TextInput1);Reset(M365User);` 
+
+1. Add a reset button. Add code:
+
+`Reset(TextInput1);Reset(M365User)`
+
+
+Now for the PowerAutomate part.
+1. Go to PowerAutomate tab from left pane in the canvas app.
+2. Add flow. Create Flow.
+3. Add 2 text inputs and save them in 2 separate string variable.
+It will look like this.
+
+![image](https://github.com/prattay56/PowerAutomate/assets/74849664/864b7f2a-38a9-4e10-8694-2b33b24b6d86)
+
+
