@@ -150,5 +150,5 @@ html of the email body
 `</body>`
 `</html>`
 
-
-![image](https://github.com/prattay56/PowerAutomate/assets/74849664/5399ef1d-0610-4446-83a5-af9ebb68de77)
+Video Demo
+https://github.com/prattay56/PowerAutomate/assets/74849664/36d13176-98ea-4cb5-a41e-09ef97279692
