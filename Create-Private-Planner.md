@@ -155,5 +155,5 @@ html of the email body
 
 
 Video:
-<video src="https://github.com/prattay56/PowerAutomate/blob/main/private%20palnner.mp4" controls="controls" style="max-width: 730px;">
+<video src="https://github.com/prattay56/PowerAutomate/blob/main/private palnner.mp4" controls="controls" style="max-width: 730px;">
 </video>
