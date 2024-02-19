@@ -14,8 +14,11 @@ Here is the complete render of the app.
 1. Use basic **Text input** for Planner name.
 1. Use a **combo box** for people picker.
 
-`For combo box  **Items** control use the below code,`
+For combo box  **Items** control use the below code,
 
-``__Filter(Office365Users.SearchUserV2({searchTerm:Trim(Self.SearchText),isSearchTermRequired: false }).value,AccountEnabled= true &&Not("#EXT" in UserPrincipalName))__``
+`Filter(Office365Users.SearchUserV2({searchTerm:Trim(Self.SearchText),isSearchTermRequired: false }).value,AccountEnabled= true &&Not("#EXT" in UserPrincipalName))`
 
-1. 
+1. For the button control **OnSelect** , use code:
+
+`Set (varStatus, planroster.Run(TextInput1.Text,M365User.Selected.UserPrincipalName).status );`
+`Notify( varStatus , NotificationType.Success, 0);Reset(TextInput1);Reset(M365User);` 
