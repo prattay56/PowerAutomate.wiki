@@ -52,34 +52,34 @@ Then fill in the details as per MS documentation.
 
 6.  From the Body response, grab the ID using parse json as "RosterID".
 
-Json sample
+Jsonschema
 
-{
-    "type": "object",
-    "properties": {
-        "@@odata.context": {
-            "type": "string"
-        },
-        "@@odata.etag": {
-            "type": "string"
-        },
-        "id": {
-            "type": "string"
-        }
-    }
-}
+`{`
+    `"type": "object",`
+    `"properties": {`
+        `"@@odata.context": {`
+            `"type": "string"`
+        `},`
+        `"@@odata.etag": {`
+            `"type": "string"`
+        `},`
+        `"id": {`
+            `"type": "string"`
+        `}`
+    `}`
+`}`
 
 ![image](https://github.com/prattay56/PowerAutomate/assets/74849664/90ee7784-486c-40fd-a899-975456f46613)
 
 7. Add user to the Roster. 
 
-Method: POST
-URI: https://graph.microsoft.com/beta/planner/rosters/@{body('RosterID')?['id']}/members
-Body:
-{
-    "@odata.type": "#microsoft.graph.plannerRosterMember",
-    "userId": "@{variables('OwnerEmail')}"
-}
+`Method: POST`
+`URI: https://graph.microsoft.com/beta/planner/rosters/@{body('RosterID')?['id']}/members`
+`Body:`
+`{`
+    `"@odata.type": "#microsoft.graph.plannerRosterMember",`
+    `"userId": "@{variables('OwnerEmail')}"`
+`}`
 
 ![image](https://github.com/prattay56/PowerAutomate/assets/74849664/6e822fcd-6ce4-4375-8bf8-7c35fab126ea)
 
@@ -100,21 +100,21 @@ Body:
 
 
 9. Grab the Planner ID using Parse JSON action as "PlannerID"
-schema:
-{
-    "type": "object",
-    "properties": {
-        "@@odata.context": {
-            "type": "string"
-        },
-        "@@odata.etag": {
-            "type": "string"
-        },
-        "id": {
-            "type": "string"
-        }
-    }
-}
+jsonschema:
+`{`
+    `"type": "object",`
+    `"properties": {`
+        `"@@odata.context": {`
+            `"type": "string"`
+        `},`
+        `"@@odata.etag": {`
+            `"type": "string"`
+        `},`
+        `"id": {`
+            `"type": "string"`
+        `}`
+    `}`
+`}`
 
 
 ![image](https://github.com/prattay56/PowerAutomate/assets/74849664/2297a87f-04a5-4386-8213-a32d59e4db7f)
