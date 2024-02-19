@@ -47,13 +47,5 @@ Then fill in the details as per MS documentation.
 
 `Method: POST`
 `URI: https://graph.microsoft.com/beta/planner/rosters`
-`Headers: `
-`{`
-  `"Content-Type": "application/json"`
-`}`
-
-`Body:`
-
-`{ `
-`"@odata.type": "#microsoft.graph.plannerRoster"`
-`}`
+`Headers: "Content-Type": "application/json" `
+`Body: { "@odata.type": "#microsoft.graph.plannerRoster" }`
