@@ -84,16 +84,16 @@ Body:
 ![image](https://github.com/prattay56/PowerAutomate/assets/74849664/6e822fcd-6ce4-4375-8bf8-7c35fab126ea)
 
 
-8. 
-Method: POST
-URI: https://graph.microsoft.com/beta/planner/plans
-Body:
-{
-    "container": {
-        "url": "https://graph.microsoft.com/beta/planner/rosters/@{body('RosterID')?['id']}"
-    },
-    "title": "@{variables('PlannerName')}"
-}
+8. Create the Planner Plan linked with the roster.
+`Method: POST`
+`URI: https://graph.microsoft.com/beta/planner/plans`
+`Body:`
+`{`
+    `"container": {`
+        `"url": "https://graph.microsoft.com/beta/planner/rosters/@{body('RosterID')?['id']}"`
+    `},`
+    `"title": "@{variables('PlannerName')}"`
+`}`
 
 
 ![image](https://github.com/prattay56/PowerAutomate/assets/74849664/20cdb3c2-0e1d-4a8a-bb43-5f52ea842c46)
@@ -117,7 +117,10 @@ schema:
 }
 
 
-10. Create a compose action with below code. Make sure to chnage the domain name as per your tenant. (https://tasks.office.com/YOURDOMAIN.onmicrosoft.com)
+![image](https://github.com/prattay56/PowerAutomate/assets/74849664/2297a87f-04a5-4386-8213-a32d59e4db7f)
+
+
+10. Create a compose action with below code. Make sure to change the domain name as per your tenant. (https://tasks.office.com/YOURDOMAIN.onmicrosoft.com)
 
 
 `https://tasks.office.com/YOURDOMAIN.onmicrosoft.com/en-US/Home/Planner/#/plantaskboard?groupId=@{body('RosterID')?['id']}&planId=@{body('PlannerID')?['id']}`
