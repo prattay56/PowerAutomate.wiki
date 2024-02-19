@@ -153,3 +153,7 @@ html of the email body
 
 ![image](https://github.com/prattay56/PowerAutomate/assets/74849664/5399ef1d-0610-4446-83a5-af9ebb68de77)
 
+
+Video:
+<video src="https://github.com/prattay56/PowerAutomate/blob/main/private%20palnner.mp4" controls="controls" style="max-width: 730px;">
+</video>
